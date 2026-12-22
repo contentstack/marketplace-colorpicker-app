@@ -35,4 +35,11 @@ describe("App routes", () => {
     at("/nope");
     expect(await screen.findByText("404: Not Found")).toBeInTheDocument();
   });
+
+  it("the 404 text is rendered as HTML: a line break, not the letters <br />", async () => {
+    at("/nope");
+    const text = await screen.findByText(/Please verify and enter the correct URL/);
+    expect(text.querySelector("br")).not.toBeNull();
+    expect(text).not.toHaveTextContent("<br");
+  });
 });
